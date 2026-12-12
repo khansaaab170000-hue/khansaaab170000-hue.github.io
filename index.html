@@ -1,123 +1,91 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a1015">
-<title>ALI FPS SHOOTER — Offline</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI - PUBG MOBILE</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d11;color:#fff;font-family:Arial,sans-serif;touch-action:none}
-#menu{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#334c52 0%,#15252c 45%,#070c12 100%)}
-.brand{font-size:clamp(38px,10vw,76px);font-weight:1000;letter-spacing:2px;text-shadow:0 5px 25px #000}.brand span{color:#e4b64f}
-.tag{letter-spacing:4px;color:#c5d0d1;font-size:12px;margin:8px 0 35px}
-#start{padding:16px 46px;border:1px solid #f8dc9b;background:linear-gradient(#f4d27d,#b98732);font-size:18px;font-weight:900;letter-spacing:2px;color:#111;border-radius:4px}
-.note{max-width:450px;color:#9daeb1;font-size:11px;line-height:1.6;margin-top:25px}
-#game{display:none;position:fixed;inset:0;background:#101719}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;top:0;left:0;right:0;padding:9px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 2px 4px #000;font-weight:bold}
-.pill{background:#061018c9;border:1px solid #b7c9c655;padding:7px 9px;border-radius:4px;font-size:12px}
-#cross{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:#fff;font-size:22px;text-shadow:0 1px 4px #000;pointer-events:none}
-#mobile{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 15px;pointer-events:none}
-#stick,#buttons{pointer-events:auto}
-#stick{width:116px;height:116px;border:2px solid #dbe6e477;border-radius:50%;background:#dbe6e422;position:relative}
-#nub{position:absolute;left:33px;top:33px;width:46px;height:46px;border-radius:50%;background:#dbe6e488;border:2px solid #fff9}
-#buttons{display:flex;gap:8px;align-items:end}
-.act{height:65px;min-width:65px;border-radius:50%;border:2px solid #fff9;background:#a82d2ddd;color:white;font-weight:900;font-size:11px}
-#reload{background:#293d50dd}
-#lookHint{position:absolute;right:12px;bottom:145px;color:#ffffff99;font-size:10px;pointer-events:none;text-shadow:0 1px 3px #000}
-#end{display:none;position:absolute;inset:0;background:#03070bdc;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-#end h1{color:#e7c16e;font-size:42px;margin:0 0 8px}
-#end button{padding:13px 30px;background:#e2bd70;border:0;font-weight:bold;margin-top:15px}
-#pause{pointer-events:auto;background:#263b4c;color:white;border:1px solid #fff7;border-radius:4px;padding:7px 10px;font-weight:bold}
-@media(min-width:800px){#mobile{opacity:.65}#lookHint{display:none}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#0b0e13;color:#fff}
+nav{display:flex;justify-content:space-between;padding:15px 5%;background:#000}
+.logo{font-size:28px;font-weight:900}
+.logo span{color:#f5b301}
+.btn{background:#f5b301;color:#000;padding:11px 18px;border-radius:6px;font-weight:900;border:none}
+.hero{padding:100px 5% 50px;background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.4)),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&q=80') center/cover}
+.hero h1{font-size:60px;line-height:1;text-transform:uppercase}
+.hero h1 span{color:#f5b301}
+.hero p{color:#ccc;margin:12px 0;max-width:500px}
+.box{margin:30px 5%;background:#141922;border:2px solid #f5b301;border-radius:16px;overflow:hidden}
+.head{display:flex;justify-content:space-between;padding:13px;background:#000;font-weight:800}
+.head span{color:#f5b301}
+#area{position:relative;height:380px;background:url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=1000&q=80') center/cover;overflow:hidden}
+.enemy{position:absolute;width:60px;height:60px;border-radius:50%;background:#e63946;border:3px solid #fff;display:grid;place-items:center;font-size:28px;cursor:pointer}
+#start{width:100%;padding:15px;background:#f5b301;border:none;font-weight:900;font-size:18px}
+#res{text-align:center;padding:14px;font-weight:800;display:none;background:#000}
+.cards{margin:20px 5%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#141922;padding:15px;border-radius:12px}
+.card p{color:#999;font-size:13px}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
-<div id="menu">
- <div class="brand">ALI <span>FPS</span></div>
- <div class="tag">OFFLINE TACTICAL SHOOTER</div>
- <button id="start">▶ START MISSION</button>
- <div class="note">Offline single-player browser shooter. No online connection or external game assets needed after this file is saved. Mobile: left pad moves, drag the right side to look, FIRE to shoot. Desktop: WASD + mouse + click.</div>
+
+<nav><div class="logo">ALI <span>GAMING</span></div><button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">▶ PLAY</button></nav>
+
+<div class="hero">
+<span style="background:#e63946;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">🔥 ALI GAMING • LIVE</span>
+<h1>ALI<br><span>PUBG MOBILE</span></h1>
+<p>Ab sirf dekho nahi, neeche jaake KHELLO BHI! Dushman ko tap karo aur Chicken Dinner jeeto.</p><br>
+<button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">▶ PLAY WITH ALI</button>
 </div>
-<div id="game">
- <canvas id="screen"></canvas>
- <div id="hud">
-  <div class="pill">♥ <span id="hp">100</span></div>
-  <div class="pill">ALI FPS SHOOTER</div>
-  <div style="display:flex;gap:5px;align-items:center"><div class="pill">☠ <span id="kills">0</span></div><div class="pill">AMMO <span id="ammo">30</span></div><button id="pause">Ⅱ</button></div>
- </div>
- <div id="cross">+</div>
- <div id="mobile">
-  <div id="stick"><div id="nub"></div></div>
-  <div id="buttons"><button class="act" id="reload">RELOAD</button><button class="act" id="fire">FIRE</button></div>
- </div>
- <div id="lookHint">DRAG RIGHT SIDE TO LOOK</div>
- <div id="end"><h1>MISSION OVER</h1><div id="result"></div><button id="again">PLAY AGAIN</button></div>
+
+<div id="game" style="padding:10px 5%"><h2 style="font-size:30px">🎮 ALI MINI BATTLEGROUND</h2><p style="color:#999">30 second me 10 kills karo = CHICKEN DINNER 🍗</p></div>
+
+<div class="box">
+<div class="head"><div>SCORE: <span id="s">0</span></div><div>TIME: <span id="t">30</span>s</div><div>KILLS: <span id="k">0</span>/10</div></div>
+<div id="area"><div id="msg" style="text-align:center;padding-top:150px;font-weight:800;font-size:20px">START dabao aur khelo! 🔫</div></div>
+<button id="start" onclick="start()">▶ START GAME</button>
+<div id="res"></div>
 </div>
+
+<div class="cards">
+<div class="card"><b>🏆 CHICKEN DINNER</b><p>10 kills = Winner!</p></div>
+<div class="card"><b>👑 ALI • OP</b><p>High score banao!</p></div>
+</div>
+
+<footer><b style="color:#fff">ALI GAMING</b><br>© 2026 ALI GAMING • Pakistan</footer>
+
 <script>
-(()=>{
-const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d');
-const menu=document.getElementById('menu'),game=document.getElementById('game');
-let W=innerWidth,H=innerHeight,zbuf=[],running=false,player,enemies=[],kills=0,ammo=30,reloadT=0,flash=0,hitFlash=0,last=0,paused=false;
-const map=[
-"11111111111111111111",
-"10000000000000000001",
-"10200000100030000001",
-"10000000100000000001",
-"10030000000020000001",
-"10000000000000000001",
-"11100111111001110001",
-"10000000000000000001",
-"10200030000000000001",
-"10000000000020000001",
-"10000000000000000001",
-"10001110011100000001",
-"10000000000000000001",
-"10020000000300000001",
-"10000000000000000001",
-"10000000000000000001",
-"11111111111111111111"];
-const MW=map[0].length,MH=map.length;
-function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;zbuf=new Float32Array(W)}
-addEventListener('resize',resize);resize();
-const wall=(x,y)=>{let a=Math.floor(x),b=Math.floor(y);return a<0||b<0||a>=MW||b>=MH||map[b][a]!=='0'};
-let keys={},joy={x:0,y:0},stickPointer=null,lookPointer=null,lastLookX=0;
-function hud(){document.getElementById('hp').textContent=Math.max(0,Math.ceil(player.hp));document.getElementById('kills').textContent=kills;document.getElementById('ammo').textContent=ammo}
-function reset(){player={x:2.5,y:2.5,a:.18,hp:100};enemies=[];kills=0;ammo=30;reloadT=0;for(let i=0;i<10;i++){let x,y,n=0;do{x=2+Math.random()*(MW-4);y=2+Math.random()*(MH-4);n++}while((wall(x,y)||Math.hypot(x-player.x,y-player.y)<4)&&n<100);enemies.push({x,y,hp:3,alive:true,cool:0});}paused=false;running=true;document.getElementById('end').style.display='none';document.getElementById('pause').textContent='Ⅱ';hud();last=0;requestAnimationFrame(loop)}
-function ray(a){let dx=Math.cos(a),dy=Math.sin(a),d=0,tile='1',side=0;while(d<24){d+=.025;let x=player.x+dx*d,y=player.y+dy*d;if(wall(x,y)){tile=map[Math.max(0,Math.min(MH-1,Math.floor(y)))][Math.max(0,Math.min(MW-1,Math.floor(x)))];side=Math.abs((x%1)-.5)>Math.abs((y%1)-.5)?0:1;break}}return {d,tile,side}}
-function rgb(hex,k){let n=parseInt(hex.slice(1),16);return `rgb(${Math.floor((n>>16)*k)},${Math.floor(((n>>8)&255)*k)},${Math.floor((n&255)*k)})`}
-function world(){let hz=H*.47;let sky=ctx.createLinearGradient(0,0,0,hz);sky.addColorStop(0,'#7d9ba7');sky.addColorStop(1,'#d1c9a8');ctx.fillStyle=sky;ctx.fillRect(0,0,W,hz);let ground=ctx.createLinearGradient(0,hz,0,H);ground.addColorStop(0,'#69744c');ground.addColorStop(1,'#26392c');ctx.fillStyle=ground;ctx.fillRect(0,hz,W,H-hz);
-for(let y=0;y<12;y++){let yy=hz+(H-hz)*(y/12)**2;ctx.strokeStyle='#1c2a2050';ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W,yy);ctx.stroke()}
-for(let x=0;x<W;x+=3){let a=player.a+(x/W-.5)*1.08,r=ray(a),dist=r.d*Math.cos(a-player.a),hh=Math.min(H,H/(dist+.001)*.88),top=hz-hh/2;zbuf[x]=dist;let base=r.tile==='2'?'#85877c':r.tile==='3'?'#75604a':'#737c78';let shade=Math.max(.25,1-dist/16)*(r.side?.78:1);ctx.fillStyle=rgb(base,shade);ctx.fillRect(x,top,4,hh);ctx.fillStyle='#20292333';if(hh>45){for(let by=top+hh*.25;by<top+hh;by+=hh*.25)ctx.fillRect(x,by,4,2)}}}
-function sprites(){let list=enemies.filter(e=>e.alive).map(e=>{let dx=e.x-player.x,dy=e.y-player.y,a=Math.atan2(dy,dx)-player.a;while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;return {e,d:Math.hypot(dx,dy),a}}).filter(s=>Math.abs(s.a)<.82).sort((a,b)=>b.d-a.d);
-for(let s of list){let sx=W/2+Math.tan(s.a)*W*.92,size=Math.min(H,H/(s.d+.1)*.67),top=H*.47-size*.45;if(sx<0||sx>=W||zbuf[Math.max(0,Math.min(W-1,Math.floor(sx)))]<s.d-.2)continue;
-ctx.fillStyle='#1b2020';ctx.fillRect(sx-size*.19,top+size*.64,size*.38,size*.36);ctx.fillStyle='#48584a';ctx.fillRect(sx-size*.27,top+size*.26,size*.54,size*.45);ctx.fillStyle='#b98565';ctx.beginPath();ctx.arc(sx,top+size*.17,size*.14,0,7);ctx.fill();ctx.fillStyle='#202b2c';ctx.fillRect(sx-size*.19,top+size*.07,size*.38,size*.07);ctx.fillStyle='#b92727';ctx.fillRect(sx-size*.25,top-8,size*.5,4);ctx.fillStyle='#66d56b';ctx.fillRect(sx-size*.25,top-8,size*.5*(s.e.hp/3),4)}}
-function gun(){let x=W*.69,y=H*.9;ctx.save();ctx.translate(x,y);ctx.fillStyle='#191d20';ctx.beginPath();ctx.moveTo(-W*.045,H*.15);ctx.lineTo(-W*.025,-H*.06);ctx.lineTo(-W*.012,-H*.19);ctx.lineTo(W*.015,-H*.19);ctx.lineTo(W*.035,-H*.05);ctx.lineTo(W*.045,H*.15);ctx.fill();ctx.fillStyle='#59605e';ctx.fillRect(-W*.012,-H*.2,W*.024,H*.16);ctx.fillStyle='#252a2b';ctx.fillRect(-W*.018,-H*.08,W*.036,H*.15);if(flash>0){ctx.fillStyle='#ffd36b';ctx.beginPath();ctx.arc(0,-H*.22,14+Math.random()*15,0,7);ctx.fill();flash--}ctx.restore()}
-function shoot(){if(!running||paused||ammo<=0||reloadT>0)return;ammo--;flash=4;let target=null,best=99;for(let e of enemies){if(!e.alive)continue;let dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)-player.a;while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;if(Math.abs(a)<.075&&d<best&&ray(Math.atan2(dy,dx)).d>d-.3){target=e;best=d}}if(target){target.hp--;if(target.hp<=0){target.alive=false;kills++}}hud()}
-function reload(){if(ammo<30&&reloadT<=0)reloadT=75}
-function loop(t){if(!running||paused)return;let dt=Math.min((t-last)/16||1,2);last=t;
-player.a+=((keys.right?1:0)-(keys.left?1:0))*.045*dt;
-let f=((keys.up?1:0)-(keys.down?1:0))-joy.y,st=joy.x,nx=player.x+(Math.cos(player.a)*f-Math.sin(player.a)*st)*.055*dt,ny=player.y+(Math.sin(player.a)*f+Math.cos(player.a)*st)*.055*dt;if(!wall(nx,player.y))player.x=nx;if(!wall(player.x,ny))player.y=ny;
-if(reloadT>0&&((reloadT-=dt)<=0))ammo=30;
-for(let e of enemies){if(!e.alive)continue;let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy);if(d>1.1){let ex=e.x+dx/d*.009*dt,ey=e.y+dy/d*.009*dt;if(!wall(ex,e.y))e.x=ex;if(!wall(e.x,ey))e.y=ey}else if(++e.cool>22){player.hp-=4;e.cool=0;hud()}}
-world();sprites();gun();if(player.hp<=0){running=false;document.getElementById('result').textContent='Enemies eliminated: '+kills;document.getElementById('end').style.display='flex';return}requestAnimationFrame(loop)}
-document.getElementById('start').onclick=()=>{menu.style.display='none';game.style.display='block';reset()};
-document.getElementById('again').onclick=reset;
-document.getElementById('fire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});
-document.getElementById('reload').onclick=reload;
-document.getElementById('pause').onclick=()=>{if(!running)return;paused=!paused;document.getElementById('pause').textContent=paused?'▶':'Ⅱ';if(!paused){last=0;requestAnimationFrame(loop)}};
-addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w')keys.up=1;if(k==='s')keys.down=1;if(k==='a')keys.left=1;if(k==='d')keys.right=1;if(k==='r')reload();if(k===' ')shoot()});
-addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w')keys.up=0;if(k==='s')keys.down=0;if(k==='a')keys.left=0;if(k==='d')keys.right=0});
-canvas.addEventListener('click',()=>{if(innerWidth>700)shoot()});
-const stick=document.getElementById('stick'),nub=document.getElementById('nub');
-stick.addEventListener('pointerdown',e=>{stick.setPointerCapture(e.pointerId);stickPointer=e.pointerId;moveStick(e)});
-stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)moveStick(e)});
-function moveStick(e){let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=Math.hypot(dx,dy),max=38;if(m>max){dx=dx/m*max;dy=dy/m*max}joy.x=dx/max;joy.y=dy/max;nub.style.transform=`translate(${dx}px,${dy}px)`}
-function stopStick(){stickPointer=null;joy.x=joy.y=0;nub.style.transform='translate(0,0)'}
-stick.addEventListener('pointerup',stopStick);stick.addEventListener('pointercancel',stopStick);
-canvas.addEventListener('pointerdown',e=>{if(e.clientX>W*.42){lookPointer=e.pointerId;lastLookX=e.clientX;canvas.setPointerCapture(e.pointerId)}});
-canvas.addEventListener('pointermove',e=>{if(e.pointerId===lookPointer){let dx=e.clientX-lastLookX;player.a+=dx*.008;lastLookX=e.clientX}});
-canvas.addEventListener('pointerup',e=>{if(e.pointerId===lookPointer)lookPointer=null});canvas.addEventListener('pointercancel',()=>lookPointer=null);
-})();
+let sc=0,kl=0,ti=30,gi,si,play=false;
+let area=document.getElementById('area');
+function start(){
+sc=0;kl=0;ti=30;play=true;
+document.getElementById('s').innerText=0;
+document.getElementById('k').innerText=0;
+document.getElementById('t').innerText=30;
+document.getElementById('res').style.display='none';
+document.getElementById('start').innerText='GAME CHAL RAHA HAI...';
+area.innerHTML='';
+clearInterval(gi);clearInterval(si);
+si=setInterval(spawn,700);
+gi=setInterval(()=>{ti--;document.getElementById('t').innerText=ti;if(ti<=0||kl>=10)end();},1000);
+}
+function spawn(){
+if(!play)return;
+let e=document.createElement('div');e.className='enemy';
+e.innerText=['💀','👾','🎯','😈'][Math.floor(Math.random()*4)];
+e.style.left=Math.random()*(area.clientWidth-65)+'px';
+e.style.top=Math.random()*(area.clientHeight-65)+'px';
+e.onclick=()=>{if(!play)return;sc+=100;kl++;document.getElementById('s').innerText=sc;document.getElementById('k').innerText=kl;e.remove();if(kl>=10)end();};
+area.appendChild(e);setTimeout(()=>{if(e.parentNode)e.remove();},1400);
+}
+function end(){
+play=false;clearInterval(gi);clearInterval(si);area.innerHTML='';
+document.getElementById('start').innerText='▶ PLAY AGAIN';
+let r=document.getElementById('res');r.style.display='block';
+if(kl>=10){r.innerHTML='🏆 WINNER WINNER CHICKEN DINNER! 🍗<br>Score: '+sc;r.style.color='#f5b301';}
+else{r.innerHTML='Game Over! Kills: '+kl+' Score: '+sc+'<br>10 kills chahiye jeetne ke liye!';r.style.color='#fff';}
+}
 </script>
-</body></html>
+</body>
+</html>
